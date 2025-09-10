@@ -1,0 +1,116 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- 模式切换指示器 -->
+  <view class="mode-indicator" style="position: fixed; top: 40rpx; right: 40rpx; z-index: 100;">
+    <view class="indicator-dot {{mode === 'clock' ? 'active' : ''}}" bindtap="switchToClock">
+      <text class="indicator-text">时</text>
+    </view>
+    <view class="indicator-dot {{mode === 'timer' ? 'active' : ''}}" bindtap="switchToTimer">
+      <text class="indicator-text">计</text>
+    </view>
+  </view>
+
+  <!-- 时钟/计时器翻页面板 -->
+  <view class="clock-wrapper" style="{{dynamicStyles.clockWrapper ? 'gap:' + dynamicStyles.clockWrapper.gap : ''}}">
+    <!-- 小时/分钟 -->
+    <view class="flip-clock-item">
+      <view class="flip-card" style="{{dynamicStyles.flipCard ? 'width:' + dynamicStyles.flipCard.width + ';height:' + dynamicStyles.flipCard.height : ''}}">
+        <!-- 静态上半部分 -->
+        <view class="flip-card-upper">
+          <view class="number-half upper">
+            <text class="number">{{hours}}</text>
+          </view>
+        </view>
+        <!-- 静态下半部分 -->
+        <view class="flip-card-lower">
+          <view class="number-half lower">
+            <text class="number">{{hours}}</text>
+          </view>
+        </view>
+        <!-- 翻页动画上半部分 -->
+        <view class="flip-card-top {{hoursFlipping ? 'flipping' : ''}}">
+          <view class="number-half upper">
+            <text class="number">{{hours}}</text>
+          </view>
+        </view>
+        <!-- 翻页动画下半部分 -->
+        <view class="flip-card-bottom {{hoursFlipping ? 'flipping' : ''}}">
+          <view class="number-half lower">
+            <text class="number">{{nextHours}}</text>
+          </view>
+        </view>
+      </view>
+
+    </view>
+
+    <!-- 分钟/秒钟 -->
+    <view class="flip-clock-item">
+      <view class="flip-card" style="{{dynamicStyles.flipCard ? 'width:' + dynamicStyles.flipCard.width + ';height:' + dynamicStyles.flipCard.height : ''}}">
+        <!-- 静态上半部分 -->
+        <view class="flip-card-upper">
+          <view class="number-half upper">
+            <text class="number">{{minutes}}</text>
+          </view>
+        </view>
+        <!-- 静态下半部分 -->
+        <view class="flip-card-lower">
+          <view class="number-half lower">
+            <text class="number">{{minutes}}</text>
+          </view>
+        </view>
+        <!-- 翻页动画上半部分 -->
+        <view class="flip-card-top {{minutesFlipping ? 'flipping' : ''}}">
+          <view class="number-half upper">
+            <text class="number">{{minutes}}</text>
+          </view>
+        </view>
+        <!-- 翻页动画下半部分 -->
+        <view class="flip-card-bottom {{minutesFlipping ? 'flipping' : ''}}">
+          <view class="number-half lower">
+            <text class="number">{{nextMinutes}}</text>
+          </view>
+        </view>
+      </view>
+
+    </view>
+
+    <!-- 秒钟/毫秒 (仅时钟模式显示) -->
+    <view class="flip-clock-item" wx:if="{{mode === 'clock'}}">
+      <view class="flip-card" style="{{dynamicStyles.flipCard ? 'width:' + dynamicStyles.flipCard.width + ';height:' + dynamicStyles.flipCard.height : ''}}">
+        <!-- 静态上半部分 -->
+        <view class="flip-card-upper">
+          <view class="number-half upper">
+            <text class="number">{{seconds}}</text>
+          </view>
+        </view>
+        <!-- 静态下半部分 -->
+        <view class="flip-card-lower">
+          <view class="number-half lower">
+            <text class="number">{{seconds}}</text>
+          </view>
+        </view>
+        <!-- 翻页动画上半部分 -->
+        <view class="flip-card-top {{secondsFlipping ? 'flipping' : ''}}">
+          <view class="number-half upper">
+            <text class="number">{{seconds}}</text>
+          </view>
+        </view>
+        <!-- 翻页动画下半部分 -->
+        <view class="flip-card-bottom {{secondsFlipping ? 'flipping' : ''}}">
+          <view class="number-half lower">
+            <text class="number">{{nextSeconds}}</text>
+          </view>
+        </view>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- 计时器控制按钮 -->
+  <view class="timer-controls" wx:if="{{mode === 'timer'}}" style="{{dynamicStyles.controls ? 'margin-top:' + dynamicStyles.controls.marginTop : ''}}">
+    <view class="control-btn {{timerRunning ? 'pause' : 'start'}}" bindtap="toggleTimer" style="{{dynamicStyles.controlBtn ? 'font-size:' + dynamicStyles.controlBtn.fontSize : ''}}">
+      {{timerRunning ? '暂停' : '开始'}}
+    </view>
+    <view class="control-btn reset" bindtap="resetTimer" style="{{dynamicStyles.controlBtn ? 'font-size:' + dynamicStyles.controlBtn.fontSize : ''}}">重置</view>
+  </view>
+</view>

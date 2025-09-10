@@ -1,0 +1,72 @@
+<!--index.wxml-->
+<view class="container">
+  <view class="clock-wrapper">
+    <!-- 时 -->
+    <view class="flip-clock-item">
+      <view class="flip-card">
+        <view class="flip-card-front">
+          <text class="number">{{hours}}</text>
+        </view>
+        <view class="flip-card-back">
+          <text class="number">{{nextHours}}</text>
+        </view>
+        <view class="flip-card-top {{hoursFlipping ? 'flipping' : ''}}">
+          <text class="number">{{hours}}</text>
+        </view>
+        <view class="flip-card-bottom {{hoursFlipping ? 'flipping' : ''}}">
+          <text class="number">{{nextHours}}</text>
+        </view>
+      </view>
+      <view class="label">时</view>
+    </view>
+
+    <!-- 分 -->
+    <view class="flip-clock-item">
+      <view class="flip-card">
+        <view class="flip-card-front">
+          <text class="number">{{minutes}}</text>
+        </view>
+        <view class="flip-card-back">
+          <text class="number">{{nextMinutes}}</text>
+        </view>
+        <view class="flip-card-top {{minutesFlipping ? 'flipping' : ''}}">
+          <text class="number">{{minutes}}</text>
+        </view>
+        <view class="flip-card-bottom {{minutesFlipping ? 'flipping' : ''}}">
+          <text class="number">{{nextMinutes}}</text>
+        </view>
+      </view>
+      <view class="label">分</view>
+    </view>
+
+    <!-- 秒 -->
+    <view class="flip-clock-item">
+      <view class="flip-card">
+        <view class="flip-card-front">
+          <text class="number">{{seconds}}</text>
+        </view>
+        <view class="flip-card-back">
+          <text class="number">{{nextSeconds}}</text>
+        </view>
+        <view class="flip-card-top {{secondsFlipping ? 'flipping' : ''}}">
+          <text class="number">{{seconds}}</text>
+        </view>
+        <view class="flip-card-bottom {{secondsFlipping ? 'flipping' : ''}}">
+          <text class="number">{{nextSeconds}}</text>
+        </view>
+      </view>
+      <view class="label">秒</view>
+    </view>
+  </view>
+
+  <!-- 日期显示 -->
+  <view class="date-display">
+    <text class="date-text">{{dateString}}</text>
+  </view>
+
+  <!-- 底部圆点tab -->
+  <view class="dot-tab-bar">
+    <view class="dot-tab active"></view>
+    <view class="dot-tab"></view>
+  </view>
+</view>

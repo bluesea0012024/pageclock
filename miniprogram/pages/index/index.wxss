@@ -1,0 +1,281 @@
+/* index.wxss - 极简翻页时钟/计时器 */
+.container {
+  min-height: 100vh;
+  width: 100vw;
+  background: #000000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  position: relative;
+  padding: 0 !important;
+  /* 动态样式将通过内联样式应用 padding */
+}
+
+/* 模式切换指示器 */
+.mode-indicator {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.indicator-dot {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.indicator-dot.active {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: #ffffff;
+}
+
+.indicator-text {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.indicator-dot.active .indicator-text {
+  color: #000000;
+}
+
+
+/* 时钟翻页面板容器 */
+.clock-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  transform: translateY(-30rpx);
+  /* 动态样式将通过内联样式应用 gap */
+}
+
+.flip-clock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 翻页卡片 */
+.flip-card {
+  position: relative;
+  perspective: 1000rpx;
+  /* 动态样式将通过内联样式应用 width 和 height */
+}
+
+/* 静态上半部分 */
+.flip-card-upper {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: calc(50% - 1rpx);
+  background: #222222;
+  border-radius: 16rpx 16rpx 0 0;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  z-index: 5;
+}
+
+/* 中间分割线 */
+.flip-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+  background: #000000;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+/* 静态下半部分 */
+.flip-card-lower {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: calc(50% - 1rpx);
+  background: #222222;
+  border-radius: 0 0 16rpx 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  z-index: 5;
+}
+
+/* 翻页动画层 */
+.flip-card-top,
+.flip-card-bottom {
+  position: absolute;
+  width: 100%;
+  height: calc(50% - 1rpx);
+  background: #222222;
+  overflow: hidden;
+  z-index: 20;
+  backface-visibility: hidden;
+  opacity: 0;
+}
+
+.flip-card-top {
+  top: 0;
+  border-radius: 16rpx 16rpx 0 0;
+  transform-origin: bottom;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.6);
+}
+
+.flip-card-bottom {
+  bottom: 0;
+  border-radius: 0 0 16rpx 16rpx;
+  transform-origin: top;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.6);
+}
+
+/* 数字分割容器 */
+.number-half {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 12rpx;
+  box-sizing: border-box;
+}
+
+/* 上半部分数字定位 */
+.number-half.upper {
+  align-items: flex-end;
+  padding: 12rpx 12rpx 0 12rpx;
+}
+
+.number-half.upper .number {
+  transform: translateY(50%);
+}
+
+/* 下半部分数字定位 */
+.number-half.lower {
+  align-items: flex-start;
+  padding: 0 12rpx 12rpx 12rpx;
+}
+
+.number-half.lower .number {
+  transform: translateY(-50%);
+}
+
+/* 翻页动画 */
+.flip-card-top.flipping {
+  opacity: 1;
+  animation: flipTopDown 200ms ease-in forwards;
+}
+
+.flip-card-bottom.flipping {
+  opacity: 1;
+  animation: flipBottomUp 200ms ease-out 200ms forwards;
+}
+
+/* 上半部分翻页动画 */
+@keyframes flipTopDown {
+  0% {
+    transform: rotateX(0deg);
+    z-index: 30;
+  }
+  100% {
+    transform: rotateX(-90deg);
+    z-index: 30;
+  }
+}
+
+/* 下半部分翻页动画 */
+@keyframes flipBottomUp {
+  0% {
+    transform: rotateX(90deg);
+    z-index: 25;
+  }
+  100% {
+    transform: rotateX(0deg);
+    z-index: 25;
+  }
+}
+
+/* 数字样式 */
+.number {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  font-size: 100rpx;
+  font-weight: 700;
+  color: #cccccc;
+  line-height: 100rpx;
+  letter-spacing: -2rpx;
+}
+
+/* 标签样式 */
+.label {
+  font-size: 20rpx;
+  color: #666666;
+  margin-top: 10rpx;
+  text-align: center;
+}
+
+/* 计时器控制按钮 */
+.timer-controls {
+  display: flex;
+  gap: 20rpx;
+  /* 动态样式将通过内联样式应用 margin-top */
+}
+
+.control-btn {
+  padding: 15rpx 30rpx;
+  border-radius: 20rpx;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  /* 动态样式将通过内联样式应用 font-size */
+}
+
+.control-btn.start {
+  background: #00aa00;
+  color: #ffffff;
+}
+
+.control-btn.pause {
+  background: #ff8800;
+  color: #ffffff;
+}
+
+.control-btn.reset {
+  background: #ff4444;
+  color: #ffffff;
+}
+
+.control-btn:active {
+  transform: scale(0.95);
+}
+
+/* 响应式布局现在通过动态样式系统处理 */
+/* 保留基础样式作为后备方案 */
+@media (max-width: 750rpx) {
+  .number-half {
+    padding: 10rpx;
+  }
+  
+  .number-half.upper {
+    padding: 10rpx 10rpx 0 10rpx;
+  }
+  
+  .number-half.lower {
+    padding: 0 10rpx 10rpx 10rpx;
+  }
+  
+  .control-btn {
+    padding: 12rpx 25rpx;
+  }
+}
